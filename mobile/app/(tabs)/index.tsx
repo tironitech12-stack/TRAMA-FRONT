@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ScrollView, View, Text, Pressable } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Chip, CartaoVertical, Logo, Secao, SeloIdade, s } from "../../src/componentes/ui";
 import { novelas, tituloEpisodio } from "../../src/lib/dados";
@@ -16,7 +17,7 @@ export default function Inicio() {
   return (
     <SafeAreaView style={s.tela} edges={["top"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
-        <View style={{ padding: 16 }}><Logo /></View>
+        <View style={{ padding: 16, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Logo /><Pressable onPress={() => r.push("/notificacoes")} accessibilityLabel="Notificações"><Ionicons name="notifications-outline" size={26} color={cor.texto} /></Pressable></View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 16 }}>
           {["Para você", "Humor", "Drama", "Comédia"].map((f) => <Chip key={f} rotulo={f} ativo={f === filtro} onPress={() => setFiltro(f)} />)}
         </ScrollView>
