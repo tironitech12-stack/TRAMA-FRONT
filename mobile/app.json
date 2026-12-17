@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "TRAMA",
+    "slug": "trama",
+    "version": "1.0.0",
+    "scheme": "trama",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0a0e19",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.trama.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0a0e19",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-router", "expo-image"]
+  }
+}
