@@ -1,109 +1,59 @@
-import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Botao, Capa, SeloIA, SeloIdade, TopoPagina } from "@/componentes/ui";
-import { achaNovela, formataNumero, formataReais, novelas } from "@/lib/mocks/dados";
+import { ArrowLeft } from "lucide-react";
+import { Aguarde } from "@/componentes/Aguarde";
+import { EpisodiosSerie } from "@/componentes/EpisodiosSerie";
+import { SeloIA, SeloIdade } from "@/componentes/ui";
+import { achaNovela, formataReais, novelas } from "@/lib/mocks/dados";
+
+export function generateStaticParams() {
+  return novelas.map((n) => ({ slug: n.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps<"/novela/[slug]">) {
   const { slug } = await params;
-  return { title: achaNovela(slug)?.titulo ?? "Novela" };
+  return { title: achaNovela(slug)?.titulo ?? "Série" };
 }
 
-async function PaginaNovela({ params }: PageProps<"/novela/[slug]">) {
+async function Conteudo({ params }: Pick<PageProps<"/novela/[slug]">, "params">) {
   const { slug } = await params;
   const n = achaNovela(slug);
   if (!n) notFound();
-  const pagos = n.episodios - n.gratis;
   return (
     <main>
-      <TopoPagina titulo={n.titulo} voltar="/" />
-      <div className="px-4 pt-4">
-        <div className="flex gap-4">
-          <Capa novela={n} className="w-32 shrink-0" />
+      <header className="border-b border-border">
+        <div className="flex items-center gap-3 px-2 py-3">
+          <Link href="/descobrir" aria-label="Voltar" className="flex size-11 items-center justify-center"><ArrowLeft size={26} /></Link>
+          <Image src={n.capa} alt={`Capa de ${n.titulo}`} width={96} height={96} className="size-[68px] rounded-xl object-cover" />
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <SeloIdade valor={n.classificacao} />
-              <SeloIA />
-            </div>
-            <p className="mt-2 text-[13px] text-muted">
-              {n.genero} · {n.episodios} episódios · {formataNumero(n.visualizacoes)} visualizações
-            </p>
-            <Link href={`/c/${n.criador.handle}`} className="mt-1 block text-[13px] underline">
-              por {n.criador.nome}
-            </Link>
+            <h1 className="truncate text-[26px] font-bold leading-8">{n.titulo}</h1>
+            <span className="inline-block rounded-md bg-brand/80 px-2 py-0.5 text-[13px] font-semibold">Série em andamento</span>
+            <p className="mt-1 truncate text-[14px] text-muted">{n.tags.join(" • ")}</p>
           </div>
         </div>
-
-        <p className="mt-4">{n.sinopse}</p>
-
-        <div className="mt-4 flex gap-2">
-          <Botao href={`/assistir/${n.slug}/1`} className="flex-1">
-            Assistir episódio 1
-          </Botao>
-          <Botao variante="secundario" aria-label="Salvar na minha lista">
-            Salvar
-          </Botao>
+        <div className="flex items-center gap-2 px-4 pb-3">
+          <SeloIdade valor={n.classificacao} />
+          <SeloIA />
+          <Link href={`/c/${n.criador.handle}`} className="ml-1 text-[14px] text-muted underline">{n.criador.nome}</Link>
         </div>
-
-        <section aria-labelledby="preco" className="mt-5 rounded-xl border border-border bg-surface p-4">
-          <h2 id="preco" className="text-base font-bold">
-            Como assistir
-          </h2>
-          <p className="mt-1 text-muted">
-            Episódios 1 a {n.gratis} são grátis. Os outros {pagos} custam{" "}
-            <strong className="text-text">{formataReais(n.precoEpisodioCentavos)}</strong> cada, ou{" "}
-            <strong className="text-text">{formataReais(n.precoRestantesCentavos)}</strong> pelos episódios que faltam.
-            Com o Premium você assiste a tudo.
-          </p>
-        </section>
-
-        <section aria-labelledby="elenco" className="mt-5">
-          <h2 id="elenco" className="mb-2 text-xl font-bold">
-            Elenco
-          </h2>
-          <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
-            {n.elenco.map((p) => (
-              <li key={p.nome} className="px-4 py-3">
-                <p className="font-semibold">{p.nome}</p>
-                <p className="text-[13px] text-muted">{p.papel} · personagem criado por IA</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="eps" className="mt-5 pb-6">
-          <h2 id="eps" className="mb-2 text-xl font-bold">
-            Episódios
-          </h2>
-          <ol className="divide-y divide-border rounded-xl border border-border bg-surface">
-            {Array.from({ length: n.episodios }, (_, i) => i + 1).map((ep) => {
-              const gratis = ep <= n.gratis;
-              return (
-                <li key={ep}>
-                  <Link href={`/assistir/${n.slug}/${ep}`} className="flex min-h-14 items-center justify-between px-4">
-                    <span>Episódio {ep}</span>
-                    <span className={`text-[13px] font-semibold ${gratis ? "text-success" : "text-muted"}`}>
-                      {gratis ? "Grátis" : formataReais(n.precoEpisodioCentavos)}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      </div>
+      </header>
+      <EpisodiosSerie
+        slug={n.slug}
+        titulo={n.titulo}
+        wide={n.wide}
+        total={n.episodios}
+        gratis={n.gratis}
+        sinopse={n.sinopse}
+        precoEp={formataReais(n.precoEpisodioCentavos)}
+        precoTemporada={formataReais(n.precoTemporadaCentavos)}
+        titulos={n.titulosEpisodios}
+        relacionados={novelas.filter((o) => o.slug !== n.slug).slice(0, 3).map((o) => ({ slug: o.slug, titulo: o.titulo, wide: o.wide, genero: o.genero }))}
+      />
     </main>
   );
 }
 
-export default function Pagina(props: PageProps<"/novela/[slug]">) {
-  return (
-    <Suspense fallback={<p className="p-4 text-muted">Carregando…</p>}>
-      <PaginaNovela {...props} />
-    </Suspense>
-  );
-}
-
-export function generateStaticParams() {
-  return novelas.map((n) => ({ slug: n.slug }));
+export default function PaginaNovela(props: PageProps<"/novela/[slug]">) {
+  return <Aguarde><Conteudo params={props.params} /></Aguarde>;
 }

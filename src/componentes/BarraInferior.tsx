@@ -2,36 +2,57 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChartNoAxesColumn, Clapperboard, Coins, Compass, House, Layers, SquarePlus, Tv, User } from "lucide-react";
 
-const itens = [
-  { href: "/", rotulo: "Início", icone: "M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V11z" },
-  { href: "/explorar", rotulo: "Explorar", icone: "M11 4a7 7 0 1 0 4.2 12.6l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0 0 11 4z" },
-  { href: "/minha-lista", rotulo: "Minha lista", icone: "M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" },
-  { href: "/conta", rotulo: "Perfil", icone: "M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-8 9a8 8 0 0 1 16 0H4z" },
+const consumo = [
+  { href: "/", rotulo: "Início", Icone: House },
+  { href: "/descobrir", rotulo: "Descobrir", Icone: Compass },
+  { href: "/seguindo", rotulo: "Seguindo", Icone: Layers },
+  { href: "/conta", rotulo: "Perfil", Icone: User },
 ];
+
+const studio = [
+  { href: "/studio", rotulo: "Studio", Icone: Clapperboard },
+  { href: "/studio/novelas", rotulo: "Novelas", Icone: Tv },
+  { href: "/studio/novelas/nova", rotulo: "Publicar", Icone: SquarePlus },
+  { href: "/studio/analytics", rotulo: "Analytics", Icone: ChartNoAxesColumn },
+  { href: "/studio/ganhos", rotulo: "Ganhos", Icone: Coins },
+];
+
+const semBarra = ["/assistir", "/bem-vindo", "/entrar", "/cadastrar", "/recuperar", "/denunciar", "/pagamento", "/abertura"];
 
 export function BarraInferior() {
   const caminho = usePathname();
-  if (caminho.startsWith("/assistir") || caminho.startsWith("/studio")) return null;
+  if (semBarra.some((p) => caminho.startsWith(p))) return null;
+  const noStudio = caminho.startsWith("/studio");
+  const itens = noStudio ? studio : consumo;
+
+  function ativo(href: string) {
+    if (href === "/") return caminho === "/";
+    if (noStudio) {
+      if (href === "/studio") return caminho === "/studio" || caminho.startsWith("/studio/comecar");
+      if (href === "/studio/novelas/nova") return caminho === "/studio/novelas/nova";
+      if (href === "/studio/novelas") return caminho.startsWith("/studio/novelas") && caminho !== "/studio/novelas/nova";
+    }
+    if (href === "/conta") return caminho.startsWith("/conta") || caminho.startsWith("/minha-lista");
+    return caminho.startsWith(href);
+  }
+
   return (
-    <nav
-      aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/95 backdrop-blur"
-    >
+    <nav aria-label={noStudio ? "Navegação do Studio" : "Navegação principal"} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-[#0d111c]/95 backdrop-blur">
       <ul className="mx-auto flex max-w-[480px] md:max-w-3xl">
-        {itens.map((i) => {
-          const ativo = i.href === "/" ? caminho === "/" : caminho.startsWith(i.href);
+        {itens.map(({ href, rotulo, Icone }) => {
+          const a = ativo(href);
           return (
-            <li key={i.href} className="flex-1">
+            <li key={href} className="flex-1">
               <Link
-                href={i.href}
-                aria-current={ativo ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${ativo ? "text-brand" : "text-muted"}`}
+                href={href}
+                aria-current={a ? "page" : undefined}
+                className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1 text-[13px] font-medium ${a ? "text-brand" : "text-text"}`}
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d={i.icone} />
-                </svg>
-                {i.rotulo}
+                <Icone size={26} strokeWidth={a ? 2.4 : 1.8} />
+                {rotulo}
+                {a && <span className="absolute inset-x-5 bottom-1 h-[3px] rounded-full bg-brand" />}
               </Link>
             </li>
           );

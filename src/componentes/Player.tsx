@@ -1,28 +1,31 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formataReais } from "@/lib/mocks/dados";
+import { ArrowLeft, Flag, Lock, Pause, Play } from "lucide-react";
 
 type Props = {
   slug: string;
   titulo: string;
+  tituloEp: string;
   ep: number;
   total: number;
   gratis: number;
-  precoCentavos: number;
-  restantesCentavos: number;
-  cores: [string, string];
+  precoEp: string;
+  precoTemporada: string;
+  imagem: string;
   idade: string;
 };
 
-const DURACAO = 90; // segundos (mock)
+const DURACAO = 90; // segundos (demonstração)
 const falas = [
-  "— Você não pertence a este lugar.",
-  "— Então me diga quem eu sou.",
-  "— Ainda não é hora de você saber.",
-  "— Eu já sei mais do que você imagina.",
+  "— Isso aqui não é o que eu pedi!",
+  "— Ah, é? Então me mostra o troco certo.",
+  "— O limão tá a R$ 4,99, freguesa!",
+  "— Quatro e noventa e nove? Tá de brincadeira!",
 ];
+const p2 = (n: number) => String(n).padStart(2, "0");
 
 export function Player(p: Props) {
   const [tocando, setTocando] = useState(true);
@@ -31,7 +34,6 @@ export function Player(p: Props) {
   const [comprado, setComprado] = useState(false);
 
   useEffect(() => {
-    // lê o que o usuário já "comprou" (mock; trocar pelo backend)
     const salvo = JSON.parse(localStorage.getItem("trama:comprados") ?? "[]") as string[];
     setComprado(salvo.includes(`${p.slug}:${p.ep}`) || salvo.includes(`${p.slug}:*`));
   }, [p.slug, p.ep]);
@@ -44,92 +46,53 @@ export function Player(p: Props) {
     return () => clearInterval(t);
   }, [tocando, bloqueado, seg]);
 
-  function comprar(escopo: "ep" | "todos") {
-    const salvo = JSON.parse(localStorage.getItem("trama:comprados") ?? "[]") as string[];
-    salvo.push(escopo === "ep" ? `${p.slug}:${p.ep}` : `${p.slug}:*`);
-    localStorage.setItem("trama:comprados", JSON.stringify(salvo));
-    setComprado(true);
-  }
-
   const proximo = p.ep < p.total ? p.ep + 1 : null;
   const terminou = seg >= DURACAO;
 
   return (
-    <div
-      className="relative mx-auto flex h-dvh max-w-[480px] flex-col overflow-hidden text-white"
-      style={{ background: `linear-gradient(170deg, ${p.cores[0]}, ${p.cores[1]})` }}
-    >
-      <div className="flex items-center justify-between p-2">
-        <Link href={`/novela/${p.slug}`} aria-label="Voltar para a novela" className="flex size-11 items-center justify-center">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </Link>
-        <p className="text-[13px] font-semibold">
-          {p.titulo} · Ep. {p.ep}
-        </p>
-        <span className="rounded bg-black/40 px-2 py-1 text-[11px] font-bold">{p.idade}</span>
+    <div className="relative mx-auto flex h-dvh max-w-[480px] flex-col overflow-hidden bg-black text-white">
+      <Image src={p.imagem} alt="" fill priority sizes="480px" className="object-cover opacity-70 blur-[2px]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
+
+      <div className="relative z-10 flex items-center justify-between p-2">
+        <Link href={`/novela/${p.slug}`} aria-label="Voltar para a série" className="flex size-11 items-center justify-center"><ArrowLeft size={26} /></Link>
+        <div className="min-w-0 text-center">
+          <p className="truncate text-[15px] font-bold">{p.titulo}</p>
+          <p className="truncate text-[12px] text-white/70">Ep. {p2(p.ep)} • {p.tituloEp}</p>
+        </div>
+        <Link href={`/denunciar/${p.slug}/${p.ep}`} aria-label="Denunciar episódio" className="flex size-11 items-center justify-center"><Flag size={22} /></Link>
       </div>
 
-      <div className="relative flex flex-1 items-center justify-center">
+      <div className="relative z-10 flex flex-1 items-center justify-center">
         {!bloqueado && (
-          <button
-            onClick={() => setTocando((t) => !t)}
-            aria-label={tocando ? "Pausar" : "Reproduzir"}
-            className="absolute inset-0"
-          />
+          <button onClick={() => setTocando((t) => !t)} aria-label={tocando ? "Pausar" : "Reproduzir"} className="absolute inset-0 flex items-center justify-center">
+            {!tocando && <span className="rounded-full bg-black/60 p-5"><Play size={40} fill="white" /></span>}
+          </button>
         )}
-        {!bloqueado && !tocando && (
-          <span className="pointer-events-none rounded-full bg-black/50 p-5 text-3xl" aria-hidden="true">
-            ▶
-          </span>
-        )}
-        {!bloqueado && (
-          <p className="absolute left-3 top-2 rounded bg-black/40 px-2 py-1 text-[11px]">
-            Vídeo de demonstração · conteúdo gerado por IA
-          </p>
-        )}
-        {!bloqueado && legenda && (
-          <p className="pointer-events-none absolute inset-x-6 bottom-28 rounded bg-black/70 px-3 py-2 text-center text-base">
-            {falas[Math.floor(seg / 6) % falas.length]}
-          </p>
-        )}
+        {!bloqueado && <p className="pointer-events-none absolute left-3 top-2 rounded bg-black/50 px-2 py-1 text-[11px]">Vídeo de demonstração • Feito com IA • {p.idade === "L" ? "Livre" : `${p.idade} anos`}</p>}
+        {!bloqueado && legenda && <p className="pointer-events-none absolute inset-x-6 bottom-6 rounded-lg bg-black/70 px-3 py-2 text-center text-[17px]">{falas[Math.floor(seg / 6) % falas.length]}</p>}
       </div>
 
       {!bloqueado && (
-        <div className="bg-black/50 p-3">
-          <div
-            role="progressbar"
-            aria-label="Progresso do episódio"
-            aria-valuemin={0}
-            aria-valuemax={DURACAO}
-            aria-valuenow={seg}
-            className="h-1 w-full rounded bg-white/30"
-          >
-            <div className="h-1 rounded bg-brand" style={{ width: `${(seg / DURACAO) * 100}%` }} />
+        <div className="relative z-10 bg-black/60 p-3 pb-5">
+          <div role="progressbar" aria-label="Progresso do episódio" aria-valuemin={0} aria-valuemax={DURACAO} aria-valuenow={seg} className="h-1.5 w-full rounded-full bg-white/25">
+            <div className="h-1.5 rounded-full bg-brand" style={{ width: `${(seg / DURACAO) * 100}%` }} />
           </div>
-          <div className="mt-2 flex items-center justify-between text-[13px]">
-            <button onClick={() => setLegenda((l) => !l)} aria-pressed={legenda} className="min-h-11 rounded px-3 ring-1 ring-white/40">
-              Legendas {legenda ? "ligadas" : "desligadas"}
-            </button>
-            <span>
-              {Math.floor(seg / 60)}:{String(seg % 60).padStart(2, "0")} / 1:30
-            </span>
+          <div className="mt-2 flex items-center justify-between text-[14px]">
+            <button onClick={() => setTocando((t) => !t)} aria-label={tocando ? "Pausar" : "Reproduzir"} className="flex size-11 items-center justify-center">{tocando ? <Pause size={24} fill="white" /> : <Play size={24} fill="white" />}</button>
+            <span>{Math.floor(seg / 60)}:{String(seg % 60).padStart(2, "0")} / 1:30</span>
+            <button onClick={() => setLegenda((l) => !l)} aria-pressed={legenda} className={`min-h-11 rounded-lg px-3 font-semibold ring-1 ${legenda ? "bg-brand ring-brand" : "ring-white/40"}`}>CC</button>
           </div>
         </div>
       )}
 
       {terminou && !bloqueado && (
-        <div role="dialog" aria-label="Fim do episódio" className="absolute inset-x-4 bottom-32 rounded-xl bg-bg/95 p-4 text-text ring-1 ring-border">
-          <p className="font-bold">Fim do episódio {p.ep}</p>
+        <div role="dialog" aria-label="Fim do episódio" className="absolute inset-x-4 bottom-36 z-20 rounded-2xl border border-border bg-bg/95 p-4">
+          <p className="text-[18px] font-bold">Fim do episódio {p2(p.ep)}</p>
           {proximo ? (
             <div className="mt-3 flex gap-2">
-              <Link href={`/assistir/${p.slug}/${proximo}`} className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand font-semibold">
-                Próximo episódio
-              </Link>
-              <button onClick={() => setSeg(0)} className="min-h-11 rounded-xl bg-surface-2 px-4 ring-1 ring-border">
-                Rever
-              </button>
+              <Link href={`/assistir/${p.slug}/${proximo}`} className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-brand font-bold">Próximo episódio</Link>
+              <button onClick={() => setSeg(0)} className="min-h-12 rounded-xl border border-border px-4">Rever</button>
             </div>
           ) : (
             <p className="mt-1 text-muted">Você chegou ao último episódio publicado.</p>
@@ -138,29 +101,16 @@ export function Player(p: Props) {
       )}
 
       {bloqueado && (
-        <div role="dialog" aria-label="Episódio bloqueado" className="absolute inset-0 flex items-end bg-black/70">
-          <div className="w-full rounded-t-2xl bg-bg p-5 text-text ring-1 ring-border">
-            <h2 className="text-xl font-bold">Continue assistindo</h2>
-            <p className="mt-1 text-muted">
-              O episódio {p.ep} de “{p.titulo}” é pago. Você paga uma vez e assiste quando quiser. Sem renovação automática.
-            </p>
-            <div className="mt-4 grid gap-2">
-              <button onClick={() => comprar("ep")} className="min-h-12 rounded-xl bg-brand px-4 font-semibold text-brand-fg">
-                Comprar este episódio · {formataReais(p.precoCentavos)}
-              </button>
-              <button onClick={() => comprar("todos")} className="min-h-12 rounded-xl bg-surface-2 px-4 font-semibold ring-1 ring-border">
-                Episódios que faltam · {formataReais(p.restantesCentavos)}
-              </button>
-              <Link href="/premium" className="flex min-h-12 items-center justify-center rounded-xl px-4 font-semibold text-premium ring-1 ring-premium">
-                Ver o Premium
-              </Link>
-              <Link href={`/novela/${p.slug}`} className="flex min-h-11 items-center justify-center text-muted underline">
-                Agora não, voltar
-              </Link>
+        <div role="dialog" aria-label="Episódio bloqueado" className="absolute inset-0 z-30 flex items-end bg-black/75">
+          <div className="w-full rounded-t-3xl border-t border-border bg-[#0d111c] p-5">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-brand"><Lock size={24} /></span>
+            <h2 className="mt-3 text-[28px] font-extrabold leading-8">A confusão só está começando!</h2>
+            <p className="mt-1 text-[16px] text-muted">O episódio {p2(p.ep)} é pago. Você paga uma vez e assiste quando quiser, sem renovação automática.</p>
+            <div className="mt-4 grid gap-3">
+              <Link href={`/pagamento/${p.slug}?plano=temporada&ep=${p.ep}`} className="flex min-h-14 items-center justify-center rounded-2xl bg-brand px-4 text-[17px] font-bold">Temporada completa • {p.precoTemporada}</Link>
+              <Link href={`/pagamento/${p.slug}?plano=episodio&ep=${p.ep}`} className="flex min-h-14 items-center justify-center rounded-2xl border border-border px-4 text-[17px] font-bold">Só este episódio • {p.precoEp}</Link>
+              <Link href={`/novela/${p.slug}`} className="flex min-h-11 items-center justify-center text-[16px] text-muted">Agora não</Link>
             </div>
-            <p className="mt-3 text-[11px] text-muted">
-              Pagamento simulado nesta versão de demonstração. Reembolso: veja a política (7 dias, sem episódio assistido).
-            </p>
           </div>
         </div>
       )}
