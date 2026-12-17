@@ -1,44 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Carrossel, Capa, SeloIA, SeloIdade, Botao } from "@/componentes/ui";
-import { novelas } from "@/lib/mocks/dados";
+import { Play } from "lucide-react";
+import { Cabecalho, CartaoVertical, Chip, Secao, SeloIA, SeloIdade } from "@/componentes/ui";
+import { novelas, tituloEpisodio } from "@/lib/mocks/dados";
 
 export default function Inicio() {
   const destaque = novelas[0];
+  const continuar = [
+    { n: novelas[0], ep: 3, pct: 55 },
+    { n: novelas[1], ep: 1, pct: 70 },
+  ];
   return (
     <main>
-      <header className="flex items-center justify-between px-4 pt-4">
-        <p className="font-display text-2xl font-extrabold tracking-tight text-brand">TRAMA</p>
-        <Link href="/buscar" aria-label="Buscar" className="flex size-11 items-center justify-center">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11 4a7 7 0 1 0 4.2 12.6l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0 0 11 4z" />
-          </svg>
-        </Link>
-      </header>
+      <Cabecalho busca />
+      <nav aria-label="Gêneros" className="sem-barra flex gap-2 overflow-x-auto px-4 pt-4">
+        <Chip href="/" ativo>Para você</Chip>
+        <Chip href="/descobrir?genero=Humor">Humor</Chip>
+        <Chip href="/descobrir?genero=Drama">Drama</Chip>
+        <Chip href="/descobrir?genero=Fantasia">Fantasia</Chip>
+      </nav>
 
-      <section aria-label="Destaque" className="mt-3 px-4">
-        <Link href={`/novela/${destaque.slug}`} className="block">
-          <Capa novela={destaque} className="!aspect-[4/5] w-full" />
+      <section aria-label="Destaque" className="mt-4 px-4">
+        <Link href={`/novela/${destaque.slug}`} className="relative block overflow-hidden rounded-3xl border border-border">
+          <Image src="/img/paywall-feira.jpg" alt={`Destaque: ${destaque.titulo}`} width={738} height={405} priority className="aspect-[2/1] w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+          <div className="absolute inset-x-4 bottom-3">
+            <div className="mb-1 flex items-center gap-2">
+              <SeloIdade valor={destaque.classificacao} />
+              <SeloIA />
+            </div>
+            <h2 className="text-2xl font-extrabold">{destaque.titulo}</h2>
+            <p className="line-clamp-1 text-[13px] text-white/80">{destaque.sinopse}</p>
+          </div>
         </Link>
-        <div className="mt-3 flex items-center gap-2">
-          <SeloIdade valor={destaque.classificacao} />
-          <SeloIA />
-          <span className="text-[13px] text-muted">{destaque.genero}</span>
-        </div>
-        <p className="mt-2 line-clamp-2 text-muted">{destaque.sinopse}</p>
-        <div className="mt-3 flex gap-2">
-          <Botao href={`/assistir/${destaque.slug}/1`} className="flex-1">
-            Assistir episódio 1
-          </Botao>
-          <Botao href={`/novela/${destaque.slug}`} variante="secundario">
-            Detalhes
-          </Botao>
+        <div className="mt-3 flex justify-center gap-2" aria-hidden="true">
+          <span className="size-2 rounded-full bg-brand" />
+          <span className="size-2 rounded-full bg-border" />
+          <span className="size-2 rounded-full bg-border" />
+          <span className="size-2 rounded-full bg-border" />
         </div>
       </section>
 
-      <Carrossel titulo="Em alta" novelas={novelas.filter((n) => n.emAlta)} verTudo="/explorar" />
-      <Carrossel titulo="Novas estreias" novelas={novelas.filter((n) => n.nova)} verTudo="/explorar" />
-      <Carrossel titulo="Romance" novelas={novelas.filter((n) => n.genero === "Romance")} />
-      <Carrossel titulo="Drama e suspense" novelas={novelas.filter((n) => ["Drama", "Suspense"].includes(n.genero))} />
+      <Secao titulo="Continuar assistindo">
+        <ul className="grid grid-cols-2 gap-3 px-4">
+          {continuar.map(({ n, ep, pct }) => (
+            <li key={n.slug}>
+              <Link href={`/assistir/${n.slug}/${ep}`} className="block">
+                <div className="relative overflow-hidden rounded-2xl border border-border">
+                  <Image src={n.wide} alt={`Continuar ${n.titulo}`} width={510} height={169} className="aspect-[16/10] w-full object-cover" />
+                  <span className="absolute bottom-2 right-2 flex size-9 items-center justify-center rounded-full bg-black/60" aria-hidden="true">
+                    <Play size={16} fill="white" />
+                  </span>
+                  <div className="absolute inset-x-3 bottom-4 h-1 rounded-full bg-white/30">
+                    <div className="h-1 rounded-full bg-white" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+                <p className="mt-2 truncate text-[15px] font-bold">{n.titulo}</p>
+                <p className="truncate text-[13px] text-muted">Ep. {ep} • {tituloEpisodio(n, ep)}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Secao>
+
+      <Secao titulo="Em alta na TRAMA" verTudo="/descobrir">
+        <div className="sem-barra flex gap-3 overflow-x-auto px-4">
+          {novelas.filter((n) => n.emAlta).map((n) => (
+            <CartaoVertical key={n.slug} n={n} />
+          ))}
+        </div>
+      </Secao>
     </main>
   );
 }

@@ -1,5 +1,5 @@
-// Dados de teste. Trocar por chamadas ao backend quando ele existir (ver docs/plano/02-arquitetura.md).
-// Preços em centavos. Cores das capas são provisórias (⚑ conferir com os modelos).
+// Dados de teste. Trocar por chamadas ao backend quando ele existir.
+// Preços em centavos. Imagens: recortes dos modelos de tela em /public/img.
 
 export type Classificacao = "L" | "10" | "12" | "14" | "16" | "18";
 
@@ -7,165 +7,118 @@ export type Novela = {
   slug: string;
   titulo: string;
   sinopse: string;
-  genero: string;
+  genero: "Humor" | "Drama" | "Fantasia" | "Surreal" | "Comédia";
+  tags: string[];
   classificacao: Classificacao;
-  criador: { handle: string; nome: string };
-  cores: [string, string];
-  episodios: number; // total publicado
-  gratis: number; // episódios grátis
+  criador: { handle: string; nome: string; avatar: string; verificado: boolean };
+  capa: string; // vertical/quadrada
+  wide: string; // horizontal
+  episodios: number;
+  gratis: number;
   precoEpisodioCentavos: number;
-  precoRestantesCentavos: number;
-  seguidores: number;
+  precoTemporadaCentavos: number;
+  titulosEpisodios: string[];
   visualizacoes: number;
   emAlta: boolean;
-  nova: boolean;
-  elenco: { nome: string; papel: string }[];
 };
+
+const universo = { handle: "universodafeira", nome: "Universo da Feira", avatar: "/img/avatar-feira.jpg", verificado: true };
+const pomba = { handle: "bardozepomba", nome: "Bar do Zé Pomba", avatar: "/img/avatar-pomba.jpg", verificado: false };
 
 export const novelas: Novela[] = [
   {
-    slug: "herdeira-de-mentira",
-    titulo: "Herdeira de Mentira",
-    sinopse:
-      "Uma garçonete é confundida com a herdeira desaparecida de uma família milionária. Aceitar a farsa muda tudo, mas alguém na mansão sabe a verdade.",
-    genero: "Romance",
-    classificacao: "14",
-    criador: { handle: "luzdacena", nome: "Luz da Cena" },
-    cores: ["#e11d74", "#4c1d95"],
-    episodios: 24,
-    gratis: 4,
-    precoEpisodioCentavos: 290,
-    precoRestantesCentavos: 1490,
-    seguidores: 18400,
-    visualizacoes: 920000,
-    emAlta: true,
-    nova: false,
-    elenco: [
-      { nome: "Marina", papel: "A falsa herdeira" },
-      { nome: "Dom Aurélio", papel: "Patriarca da família" },
-      { nome: "Caio", papel: "O motorista que desconfia" },
-    ],
-  },
-  {
-    slug: "noite-de-vinganca",
-    titulo: "Noite de Vingança",
-    sinopse:
-      "Depois de perder tudo em um golpe, ela volta à cidade com outro nome. Cada episódio revela um passo do plano.",
-    genero: "Drama",
-    classificacao: "16",
-    criador: { handle: "roteiro-sombra", nome: "Roteiro Sombra" },
-    cores: ["#7c5cff", "#0f172a"],
-    episodios: 18,
+    slug: "confusao-na-feira",
+    titulo: "Confusão na Feira",
+    sinopse: "O dia a dia caótico da feira com Zé Limão, clientes e muita confusão! As confusões do feirante Zé Limão e dos clientes mais animados da feira do bairro.",
+    genero: "Humor",
+    tags: ["Comédia", "Microdrama", "Episódios curtos"],
+    classificacao: "12",
+    criador: universo,
+    capa: "/img/capa-feira.jpg",
+    wide: "/img/feira-wide.jpg",
+    episodios: 32,
     gratis: 3,
     precoEpisodioCentavos: 290,
-    precoRestantesCentavos: 1490,
-    seguidores: 9800,
-    visualizacoes: 540000,
+    precoTemporadaCentavos: 1490,
+    titulosEpisodios: ["A feira abriu", "A cliente misteriosa", "O preço da discórdia", "A invasão do fiscal", "O freguês sumiu", "Troco em dobro", "A balança emperrou", "O troco errado", "O cliente voltou", "O sumiço da balança"],
+    visualizacoes: 124500,
     emAlta: true,
-    nova: false,
-    elenco: [
-      { nome: "Helena", papel: "Quem volta para se vingar" },
-      { nome: "Rogério", papel: "O sócio traidor" },
-    ],
   },
   {
-    slug: "casamento-por-contrato",
-    titulo: "Casamento por Contrato",
-    sinopse:
-      "Um acordo de seis meses entre dois desconhecidos que precisam parecer apaixonados. O problema é que o contrato não previa sentimentos.",
-    genero: "Romance",
-    classificacao: "12",
-    criador: { handle: "luzdacena", nome: "Luz da Cena" },
-    cores: ["#f59e0b", "#be123c"],
-    episodios: 30,
-    gratis: 5,
+    slug: "a-familia-caju",
+    titulo: "A Família Caju",
+    sinopse: "As confusões e aventuras da família mais casca-grossa do bairro!",
+    genero: "Humor",
+    tags: ["Comédia", "Família", "Episódios curtos"],
+    classificacao: "10",
+    criador: { handle: "familiacaju", nome: "A Família Caju", avatar: "/img/caju-notif.jpg", verificado: false },
+    capa: "/img/caju-wide.jpg",
+    wide: "/img/caju-wide.jpg",
+    episodios: 48,
+    gratis: 3,
     precoEpisodioCentavos: 290,
-    precoRestantesCentavos: 1490,
-    seguidores: 18400,
-    visualizacoes: 1300000,
+    precoTemporadaCentavos: 1490,
+    titulosEpisodios: ["O almoço de domingo", "A visita inesperada", "O vizinho curioso"],
+    visualizacoes: 98200,
     emAlta: true,
-    nova: false,
-    elenco: [
-      { nome: "Bia", papel: "A noiva do contrato" },
-      { nome: "Theo", papel: "O noivo relutante" },
-    ],
   },
   {
-    slug: "o-ultimo-trem",
-    titulo: "O Último Trem",
-    sinopse:
-      "Seis passageiros, uma noite e um segredo que um deles não vai deixar chegar à última estação.",
-    genero: "Suspense",
-    classificacao: "16",
-    criador: { handle: "roteiro-sombra", nome: "Roteiro Sombra" },
-    cores: ["#0ea5e9", "#111827"],
+    slug: "bar-do-ze-pomba",
+    titulo: "Bar do Zé Pomba",
+    sinopse: "Resenha, fofoca e muita confusão no bar mais famoso da vila!",
+    genero: "Humor",
+    tags: ["Comédia", "Bar", "Episódios curtos"],
+    classificacao: "14",
+    criador: pomba,
+    capa: "/img/pomba-wide.jpg",
+    wide: "/img/pomba-wide.jpg",
+    episodios: 56,
+    gratis: 3,
+    precoEpisodioCentavos: 290,
+    precoTemporadaCentavos: 1490,
+    titulosEpisodios: ["A rodada da casa", "A conta não fecha", "O novo garçom"],
+    visualizacoes: 76900,
+    emAlta: true,
+  },
+  {
+    slug: "drama-no-mercadinho",
+    titulo: "Drama no Mercadinho",
+    sinopse: "No mercadinho do bairro, a atendente Abacate comanda o caixa, mas todo dia é um novo barraco: clientes exagerados, promoções malucas, entregas atrasadas e muita confusão no corredor.",
+    genero: "Comédia",
+    tags: ["Comédia", "Cotidiano", "Série de episódios"],
+    classificacao: "12",
+    criador: universo,
+    capa: "/img/capa-mercadinho.jpg",
+    wide: "/img/capa-mercadinho.jpg",
     episodios: 12,
     gratis: 3,
     precoEpisodioCentavos: 290,
-    precoRestantesCentavos: 1190,
-    seguidores: 9800,
-    visualizacoes: 310000,
+    precoTemporadaCentavos: 1190,
+    titulosEpisodios: ["Promoção relâmpago", "Fila preferencial", "Troco em moedas"],
+    visualizacoes: 31000,
     emAlta: false,
-    nova: true,
-    elenco: [
-      { nome: "Inspetora Vera", papel: "Investigadora em viagem" },
-      { nome: "Gilberto", papel: "O passageiro nervoso" },
-    ],
-  },
-  {
-    slug: "filha-do-delegado",
-    titulo: "Filha do Delegado",
-    sinopse:
-      "Ela cresceu protegida pelo sobrenome. Agora precisa decidir se denuncia o próprio pai.",
-    genero: "Drama",
-    classificacao: "14",
-    criador: { handle: "vozes-do-sertao", nome: "Vozes do Sertão" },
-    cores: ["#22c55e", "#064e3b"],
-    episodios: 20,
-    gratis: 4,
-    precoEpisodioCentavos: 290,
-    precoRestantesCentavos: 1390,
-    seguidores: 5200,
-    visualizacoes: 210000,
-    emAlta: false,
-    nova: true,
-    elenco: [{ nome: "Aline", papel: "A filha" }],
-  },
-  {
-    slug: "amor-em-segundo-plano",
-    titulo: "Amor em Segundo Plano",
-    sinopse:
-      "Dois figurantes de novela se apaixonam fora de cena, no meio das gravações mais caóticas da TV.",
-    genero: "Comédia",
-    classificacao: "L",
-    criador: { handle: "vozes-do-sertao", nome: "Vozes do Sertão" },
-    cores: ["#f472b6", "#7c2d12"],
-    episodios: 16,
-    gratis: 6,
-    precoEpisodioCentavos: 190,
-    precoRestantesCentavos: 990,
-    seguidores: 5200,
-    visualizacoes: 150000,
-    emAlta: false,
-    nova: true,
-    elenco: [
-      { nome: "Duda", papel: "Figurante sonhadora" },
-      { nome: "Léo", papel: "Ator de ponta de estoque" },
-    ],
   },
 ];
 
-export const generos = ["Romance", "Drama", "Suspense", "Comédia"];
+export const filtrosGenero = ["Todos", "Humor", "Drama", "Fantasia", "Surreal"] as const;
+
+export const categorias = [
+  { nome: "Comédia", img: "/img/cat-comedia.jpg" },
+  { nome: "Drama", img: "/img/cat-drama.jpg" },
+  { nome: "Ficção", img: "/img/cat-ficcao.jpg" },
+  { nome: "Aventura", img: "/img/cat-aventura.jpg" },
+];
 
 export function achaNovela(slug: string) {
   return novelas.find((n) => n.slug === slug);
 }
 
+export function tituloEpisodio(n: Novela, ep: number) {
+  return n.titulosEpisodios[ep - 1] ?? `Episódio ${ep}`;
+}
+
 export function formataReais(centavos: number) {
-  return (centavos / 100).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
+  return (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 export function formataNumero(n: number) {
@@ -174,5 +127,4 @@ export function formataNumero(n: number) {
   return String(n);
 }
 
-export const PREMIUM_MES_CENTAVOS = 1990;
-export const PREMIUM_ANO_CENTAVOS = 19900;
+export const pad2 = (n: number) => String(n).padStart(2, "0");
