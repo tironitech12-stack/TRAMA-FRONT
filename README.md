@@ -61,7 +61,15 @@ vendedor) não ficam fixas no front: vêm de `GET /config`.
 - **Fase 0 (fundação) concluída:** tokens do design system, cores com contraste AA, componentes de estado
   (carregando, vazio, erro, offline), selo de classificação com as faixas ClassInd, contratos + cliente da API,
   MSW, TanStack Query, guardas de rota, testes e CI.
-- **Guardas de rota** existem mas ficam desligadas (`TRAMA_GUARDAS=off`) até o login real (Fase 1).
+- **Fase 1 (entrada no app) concluída:** abertura que roteia (primeiro acesso → boas-vindas; sem gêneros → /generos),
+  onboarding em 3 slides, login, cadastro (data de nascimento, termos e consentimentos desmarcados), esqueci a senha
+  + e-mail enviado, redefinir senha, gêneros (mín. 3) + criadores sugeridos, verificar e-mail, política de idade
+  (`/cadastrar/idade`) e aviso de cookies com "Rejeitar" igual a "Aceitar". Tudo falando com a API (mock por enquanto).
+- **Guardas de rota ligadas** por padrão (`TRAMA_GUARDAS=off` libera tudo para demonstração). O proxy lê só o cookie
+  não sensível `trama_papel`; a autorização de verdade é do backend.
+- **Contas de teste do mock** (só existem no MSW): `mariana@email.com` / `trama1234` (espectadora) e
+  `universodafeira@email.com` / `trama1234` (criador). Links simulados: `/redefinir-senha?token=<base64 do e-mail>`,
+  `/redefinir-senha?token=expirado`, `/verificar-email?token=ok`. Um e-mail com "bloqueado" simula o 429.
 - Compras ainda são simuladas em `localStorage`.
 
 Próximas fases: ver a tabela "Ordem de construção" em `docs/PLANO-FRONTEND.md`.

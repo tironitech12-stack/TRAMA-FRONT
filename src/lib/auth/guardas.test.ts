@@ -14,7 +14,7 @@ describe("guardas de rota", () => {
   it("manda o anônimo para o login guardando a volta", () => {
     expect(decidirAcesso("/pagamento/confusao-na-feira", anon)).toEqual({
       acao: "redirecionar",
-      para: "/entrar?volta=%2Fpagamento%2Fconfusao-na-feira",
+      para: "/entrar?next=%2Fpagamento%2Fconfusao-na-feira",
     });
     expect(decidirAcesso("/c/universodafeira/mensagens", anon).acao).toBe("redirecionar");
   });
@@ -23,8 +23,10 @@ describe("guardas de rota", () => {
     expect(decidirAcesso("/contato", anon)).toEqual({ acao: "seguir" });
   });
 
-  it("tira o logado das telas de entrada", () => {
+  it("tira o logado das telas de entrada, mas não da tela de idade pós-cadastro", () => {
     expect(decidirAcesso("/entrar", usuario)).toEqual({ acao: "redirecionar", para: "/" });
+    expect(decidirAcesso("/cadastrar/idade", usuario)).toEqual({ acao: "seguir" });
+    expect(decidirAcesso("/generos", usuario)).toEqual({ acao: "seguir" });
   });
 
   it("leva quem ainda não é criador para o onboarding do Studio", () => {

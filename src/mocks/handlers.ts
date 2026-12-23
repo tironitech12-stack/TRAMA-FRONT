@@ -1,6 +1,7 @@
 import { http, HttpResponse, delay } from "msw";
 import { API_BASE } from "@/lib/api/cliente";
 import { config, episodiosDe, novelas, ofertasPara } from "./seeds";
+import { handlersConta } from "./conta";
 
 /**
  * Handlers do MSW: simulam o backend até ele existir (02 §9).
@@ -21,6 +22,8 @@ async function cenario(request: Request) {
 }
 
 export const handlers = [
+  ...handlersConta(url),
+
   http.get(url("/config"), () => HttpResponse.json(config)),
 
   http.get(url("/novelas"), async ({ request }) => {

@@ -3,12 +3,16 @@ import { decidirAcesso, sessaoDoCookie } from "@/lib/auth/guardas";
 
 /**
  * Guardas de rota (Next 16: "proxy" substitui "middleware").
- * Desligadas por padrão até o login real existir (Fase 1): ligue com TRAMA_GUARDAS=on.
+ * Ligadas por padrão; TRAMA_GUARDAS=off desliga (útil para demonstrar telas sem login).
  */
 export function proxy(request: NextRequest) {
-  if (process.env.TRAMA_GUARDAS !== "on") return NextResponse.next();
+  if (process.env.TRAMA_GUARDAS === "off") return NextResponse.next();
 
   const sessao = sessaoDoCookie(request.cookies.get("trama_papel")?.value);
+  // Primeiro acesso (ESP-01/02): visitante sem o cookie de onboarding vai para as boas-vindas.
+  if (request.nextUrl.pathname === "/" && sessao.tipo === "anonimo" && !request.cookies.has("trama_seen_onboarding")) {
+    return NextResponse.redirect(new URL("/bem-vindo", request.url));
+  }
   const decisao = decidirAcesso(request.nextUrl.pathname, sessao);
   if (decisao.acao === "redirecionar") return NextResponse.redirect(new URL(decisao.para, request.url));
   return NextResponse.next();

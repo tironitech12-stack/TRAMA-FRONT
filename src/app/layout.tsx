@@ -3,6 +3,7 @@ import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import { BarraInferior } from "@/componentes/BarraInferior";
 import { Provedores } from "@/componentes/Provedores";
+import { AvisoCookies } from "@/componentes/AvisoCookies";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Provedores>
           <div className="mx-auto min-h-dvh w-full max-w-[480px] pb-[84px] md:max-w-3xl">{children}</div>
           <BarraInferior />
+          <AvisoCookies />
         </Provedores>
       </body>
     </html>

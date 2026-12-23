@@ -19,7 +19,10 @@ const studio = [
   { href: "/studio/ganhos", rotulo: "Ganhos", Icone: Coins },
 ];
 
-const semBarra = ["/assistir", "/bem-vindo", "/entrar", "/cadastrar", "/recuperar", "/denunciar", "/pagamento", "/abertura"];
+export const semBarra = [
+  "/assistir", "/bem-vindo", "/entrar", "/cadastrar", "/recuperar", "/redefinir-senha",
+  "/verificar-email", "/generos", "/denunciar", "/pagamento", "/abertura",
+];
 
 export function BarraInferior() {
   const caminho = usePathname();

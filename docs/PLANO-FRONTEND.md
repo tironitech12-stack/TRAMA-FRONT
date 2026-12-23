@@ -1,7 +1,7 @@
 # TRAMA — Plano completo do Frontend (consolidado)
 
 > Rede social de novelas (microdramas de episódios curtos) criadas com IA.
-> Status (23/12/2026): planejamento concluído e **Fase 0 (fundação) entregue** — ver README. Já existem ~30 telas navegáveis sobre dados de teste; as fases seguintes migram cada uma para o cliente da API. Aguardando as decisões de produto (§4) e o alinhamento com o backend (§5).
+> Status (23/12/2026): planejamento concluído, **Fase 0 (fundação) e Fase 1 (entrada no app) entregues** — ver README. Já existem ~30 telas navegáveis sobre dados de teste; as fases seguintes migram cada uma para o cliente da API. Aguardando as decisões de produto (§4) e o alinhamento com o backend (§5).
 
 ## 1. Como os documentos se encaixam
 
