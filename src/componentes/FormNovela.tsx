@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FileText, ImageIcon, Sparkles } from "lucide-react";
+import { ImageIcon, Sparkles } from "lucide-react";
 import { AvisoDireitos, Botao, Campo, classeInput } from "@/componentes/ui";
 
 const sel = `${classeInput} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E")] bg-[length:20px] bg-[right_14px_center] bg-no-repeat`;
@@ -42,7 +42,7 @@ export function FormNovela() {
         </div>
       </Campo>
       <div className="flex items-center gap-3">
-        <Sparkles className="text-brand" size={30} />
+        <Sparkles className="text-brand-text" size={30} />
         <div className="flex-1">
           <p id="ia-t" className="text-[18px] font-semibold">Produzida com IA</p>
           <p className="text-[14px] text-muted">Esta novela é criada com o apoio de inteligência artificial.</p>

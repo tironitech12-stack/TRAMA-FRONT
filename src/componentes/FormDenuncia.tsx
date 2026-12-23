@@ -15,7 +15,7 @@ export function FormDenuncia({ voltar }: { voltar: string }) {
   if (enviada)
     return (
       <div role="status" className="px-4 py-10 text-center">
-        <ShieldCheck className="mx-auto text-brand" size={56} />
+        <ShieldCheck className="mx-auto text-brand-text" size={56} />
         <h2 className="mt-4 text-[26px] font-extrabold">Denúncia enviada</h2>
         <p className="mt-2 text-muted">Vamos analisar e você recebe o resultado nas notificações.</p>
         <Botao href={voltar} className="mt-6">Voltar</Botao>
@@ -40,7 +40,7 @@ export function FormDenuncia({ voltar }: { voltar: string }) {
         <textarea id="desc" maxLength={500} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Descreva o problema, se quiser..." className="h-28 w-full resize-none rounded-xl border border-border bg-transparent p-4 text-[17px] placeholder:text-muted" />
         <span className="absolute bottom-2 right-3 text-[14px] text-muted">{texto.length}/500</span>
       </div>
-      <p className="mt-3 flex items-start gap-2 text-[15px] text-muted"><ShieldCheck size={22} className="shrink-0 text-brand" /> Sua denúncia será analisada e não será compartilhada com o criador.</p>
+      <p className="mt-3 flex items-start gap-2 text-[15px] text-muted"><ShieldCheck size={22} className="shrink-0 text-brand-text" /> Sua denúncia será analisada e não será compartilhada com o criador.</p>
       <Botao type="submit" disabled={!motivo} className="mt-5">Enviar denúncia</Botao>
       <Link href={voltar} className="mt-3 flex min-h-14 w-full items-center justify-center rounded-2xl border border-white/70 text-[19px] font-semibold">Cancelar</Link>
     </form>

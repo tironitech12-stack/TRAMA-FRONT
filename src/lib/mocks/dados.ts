@@ -1,7 +1,7 @@
 // Dados de teste. Trocar por chamadas ao backend quando ele existir.
 // Preços em centavos. Imagens: recortes dos modelos de tela em /public/img.
 
-export type Classificacao = "L" | "10" | "12" | "14" | "16" | "18";
+export type Classificacao = "L" | "6" | "10" | "12" | "14" | "16" | "18";
 
 export type Novela = {
   slug: string;

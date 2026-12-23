@@ -57,7 +57,7 @@ export function EpisodiosSerie(d: Dados) {
                   <p className="truncate text-[18px] font-bold">{d.titulos[ep - 1] ?? `Episódio ${ep}`}</p>
                   <p className="text-[13px] text-muted">3 min</p>
                 </div>
-                {livre ? <Play size={22} className="text-brand" fill="currentColor" /> : <Lock size={22} className="text-brand" />}
+                {livre ? <Play size={22} className="text-brand-text" fill="currentColor" /> : <Lock size={22} className="text-brand-text" />}
               </>
             );
             const cls = "flex items-center gap-3 rounded-2xl border border-border bg-surface p-2 pr-4 text-left";
@@ -90,7 +90,7 @@ export function EpisodiosSerie(d: Dados) {
                 <Image src={r.wide} alt="" width={327} height={136} className="h-[72px] w-[116px] rounded-xl object-cover" />
                 <div>
                   <p className="text-[17px] font-bold">{r.titulo}</p>
-                  <p className="text-[13px] font-semibold text-pink">{r.genero}</p>
+                  <p className="text-[13px] font-semibold text-pink-text">{r.genero}</p>
                 </div>
               </Link>
             </li>
@@ -120,7 +120,7 @@ export function EpisodiosSerie(d: Dados) {
                   </span>
                 </label>
                 <label className={`relative flex cursor-pointer items-center gap-3 rounded-2xl border p-4 ${plano === "temporada" ? "border-brand bg-brand-soft/40" : "border-border"}`}>
-                  <span className="absolute -top-3 left-4 rounded-md bg-pink px-2 py-0.5 text-[11px] font-extrabold uppercase text-white">Recomendado</span>
+                  <span className="absolute -top-3 left-4 rounded-md bg-pink-strong px-2 py-0.5 text-[11px] font-extrabold uppercase text-white">Recomendado</span>
                   <input type="radio" name="plano" checked={plano === "temporada"} onChange={() => setPlano("temporada")} className="size-5 accent-brand" />
                   <span>
                     <span className="block text-[17px] font-bold">Temporada completa • {d.precoTemporada}</span>

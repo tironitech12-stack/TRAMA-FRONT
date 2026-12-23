@@ -4,3 +4,6 @@ capturas
 next-env.d.ts
 tsconfig.tsbuildinfo
 *.log
+.env*
+!.env.example
+coverage

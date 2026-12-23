@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // App Android (Expo) tem lint e dependências próprios.
+    "mobile/**",
+    "public/mockServiceWorker.js",
   ]),
 ]);
 

@@ -25,7 +25,7 @@ async function Conteudo({ params }: Pick<PageProps<"/c/[handle]/mensagens">, "pa
         <Link href={`/c/${handle}`} aria-label="Voltar" className="flex size-11 items-center justify-center"><ArrowLeft size={26} /></Link>
         <Image src={c.avatar} alt="" width={80} height={80} className="size-14 rounded-full object-cover" />
         <div className="flex-1">
-          <p className="flex items-center gap-1 text-[20px] font-bold">{c.nome}{c.verificado && <BadgeCheck size={20} className="text-brand" aria-label="Verificado" />}</p>
+          <p className="flex items-center gap-1 text-[20px] font-bold">{c.nome}{c.verificado && <BadgeCheck size={20} className="text-brand-text" aria-label="Verificado" />}</p>
           <p className="text-muted">Criador</p>
         </div>
         <button aria-label="Mais opções" className="flex size-11 items-center justify-center"><EllipsisVertical size={26} /></button>

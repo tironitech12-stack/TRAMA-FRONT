@@ -63,7 +63,7 @@ export function Pagamento(p: P) {
         {metodo === "pix" ? <QrCode size={26} /> : <CreditCard size={26} />}
         {metodo === "pix" ? `Gerar Pix de ${p.precoTexto}` : `Pagar ${p.precoTexto}`}
       </Botao>
-      <p className="mt-3 flex items-center justify-center gap-2 text-[17px] text-muted"><Lock size={18} className="text-brand" /> Pagamento seguro</p>
+      <p className="mt-3 flex items-center justify-center gap-2 text-[17px] text-muted"><Lock size={18} className="text-brand-text" /> Pagamento seguro</p>
       <p className="mt-3 text-center text-[12px] text-muted">Pagamento simulado nesta demonstração. Reembolso: 7 dias, se nenhum episódio comprado foi assistido (a validar).</p>
     </div>
   );

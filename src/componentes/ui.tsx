@@ -43,7 +43,7 @@ export function Cabecalho({
           {rotuloMarca && (
             <>
               <span aria-hidden="true" className="h-5 w-px self-center bg-border" />
-              <span className="text-lg font-medium text-brand">{rotuloMarca}</span>
+              <span className="text-lg font-medium text-brand-text">{rotuloMarca}</span>
             </>
           )}
         </div>
@@ -92,7 +92,7 @@ export function Botao({
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const base = "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-5 text-lg font-bold transition-opacity active:opacity-80 disabled:opacity-50";
   const cores = {
-    primario: "bg-brand text-brand-fg",
+    primario: "bg-brand text-brand-fg hover:bg-brand-hover active:bg-brand-pressed",
     contorno: "border border-white/80 text-text",
     fantasia: "text-text font-medium",
     "perigo-contorno": "border border-border text-danger",
@@ -122,11 +122,25 @@ export function Chip({ ativo, href, children }: { ativo?: boolean; href: string;
   );
 }
 
+/**
+ * Cores por faixa da classificação indicativa (ClassInd).
+ * A faixa 6 (criada em out/2025) ainda precisa ser conferida no manual vigente — ver docs/plano/06 §4.
+ */
+const coresIdade: Record<string, string> = {
+  L: "bg-[#0c9447] text-white",
+  "6": "bg-[#5aa9e6] text-black",
+  "10": "bg-[#0f7dc2] text-white",
+  "12": "bg-[#f8c411] text-black",
+  "14": "bg-[#e67824] text-black",
+  "16": "bg-[#db2827] text-white",
+  "18": "bg-black text-white ring-1 ring-white/40",
+};
+
 export function SeloIdade({ valor }: { valor: string }) {
   return (
     <span
       aria-label={valor === "L" ? "Livre para todos os públicos" : `Não recomendado para menores de ${valor} anos`}
-      className="inline-flex h-6 min-w-6 items-center justify-center rounded bg-yellow-500 px-1 text-[11px] font-extrabold text-black"
+      className={`inline-flex h-6 min-w-6 items-center justify-center rounded px-1 text-[11px] font-extrabold ${coresIdade[valor] ?? "bg-surface-3 text-text"}`}
     >
       {valor}
     </span>
@@ -151,7 +165,7 @@ export function LinhaNovela({ n }: { n: Novela }) {
           <h3 className="truncate text-[19px] font-bold">{n.titulo}</h3>
           <p className="line-clamp-2 text-[13px] leading-[18px] text-muted">{n.sinopse}</p>
           <p className="mt-1 text-[14px]">
-            <span className="font-semibold text-pink">{n.genero}</span>
+            <span className="font-semibold text-pink-text">{n.genero}</span>
             <span className="text-muted"> • {n.episodios} episódios</span>
           </p>
         </div>
@@ -182,7 +196,7 @@ export function Secao({ titulo, children, verTudo }: { titulo: string; children:
       <div className="mb-3 flex items-baseline justify-between px-4">
         <h2 className="text-[22px] font-bold">{titulo}</h2>
         {verTudo && (
-          <Link href={verTudo} className="flex items-center text-[14px] font-semibold text-brand">
+          <Link href={verTudo} className="flex items-center text-[14px] font-semibold text-brand-text">
             Ver tudo <ChevronRight size={16} />
           </Link>
         )}

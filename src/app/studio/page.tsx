@@ -20,7 +20,7 @@ export default function Studio() {
       </dl>
       <div className="mt-6 flex items-baseline justify-between px-4">
         <h2 className="text-[22px] font-bold">Minhas novelas</h2>
-        <Link href="/studio/novelas" className="text-[14px] font-semibold text-brand">Ver todas</Link>
+        <Link href="/studio/novelas" className="text-[14px] font-semibold text-brand-text">Ver todas</Link>
       </div>
       <ul className="mt-3 grid gap-3 px-4">
         {minhas.map((n) => (

@@ -20,7 +20,7 @@ async function Conteudo({ params }: Pick<PageProps<"/c/[handle]">, "params">) {
       <div className="flex items-center gap-4 px-4 pt-4">
         <Image src={c.avatar} alt={`Avatar de ${c.nome}`} width={96} height={96} className="size-20 rounded-full border-2 border-brand object-cover" />
         <div>
-          <p className="flex items-center gap-1 text-[20px] font-bold">{c.nome}{c.verificado && <BadgeCheck size={20} className="text-brand" aria-label="Verificado" />}</p>
+          <p className="flex items-center gap-1 text-[20px] font-bold">{c.nome}{c.verificado && <BadgeCheck size={20} className="text-brand-text" aria-label="Verificado" />}</p>
           <p className="text-muted">@{c.handle} • Criador</p>
         </div>
       </div>

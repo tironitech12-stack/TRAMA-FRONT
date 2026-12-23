@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, Flag, Lock, Pause, Play } from "lucide-react";
 
 type Props = {
@@ -27,16 +27,23 @@ const falas = [
 ];
 const p2 = (n: number) => String(n).padStart(2, "0");
 
+function assinaArmazenamento(avisar: () => void) {
+  window.addEventListener("storage", avisar);
+  return () => window.removeEventListener("storage", avisar);
+}
+
 export function Player(p: Props) {
   const [tocando, setTocando] = useState(true);
   const [seg, setSeg] = useState(0);
   const [legenda, setLegenda] = useState(true);
-  const [comprado, setComprado] = useState(false);
-
-  useEffect(() => {
-    const salvo = JSON.parse(localStorage.getItem("trama:comprados") ?? "[]") as string[];
-    setComprado(salvo.includes(`${p.slug}:${p.ep}`) || salvo.includes(`${p.slug}:*`));
-  }, [p.slug, p.ep]);
+  // Compras simuladas no localStorage; no servidor ainda não há compra (evita erro de hidratação).
+  const salvo = useSyncExternalStore(
+    assinaArmazenamento,
+    () => localStorage.getItem("trama:comprados") ?? "[]",
+    () => "[]",
+  );
+  const lista = JSON.parse(salvo) as string[];
+  const comprado = lista.includes(`${p.slug}:${p.ep}`) || lista.includes(`${p.slug}:*`);
 
   const bloqueado = p.ep > p.gratis && !comprado;
 

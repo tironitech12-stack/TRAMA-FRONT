@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartNoAxesColumn, Clapperboard, Coins, Compass, House, Layers, SquarePlus, Tv, User } from "lucide-react";
+import { ChartNoAxesColumn, Clapperboard, Coins, Compass, Heart, House, Layers, SquarePlus, User } from "lucide-react";
 
 const consumo = [
   { href: "/", rotulo: "Início", Icone: House },
   { href: "/descobrir", rotulo: "Descobrir", Icone: Compass },
-  { href: "/seguindo", rotulo: "Seguindo", Icone: Layers },
+  { href: "/seguindo", rotulo: "Seguindo", Icone: Heart },
   { href: "/conta", rotulo: "Perfil", Icone: User },
 ];
 
 const studio = [
   { href: "/studio", rotulo: "Studio", Icone: Clapperboard },
-  { href: "/studio/novelas", rotulo: "Novelas", Icone: Tv },
+  { href: "/studio/novelas", rotulo: "Novelas", Icone: Layers },
   { href: "/studio/novelas/nova", rotulo: "Publicar", Icone: SquarePlus },
   { href: "/studio/analytics", rotulo: "Analytics", Icone: ChartNoAxesColumn },
   { href: "/studio/ganhos", rotulo: "Ganhos", Icone: Coins },
@@ -48,7 +48,7 @@ export function BarraInferior() {
               <Link
                 href={href}
                 aria-current={a ? "page" : undefined}
-                className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1 text-[13px] font-medium ${a ? "text-brand" : "text-text"}`}
+                className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1 text-[13px] font-medium ${a ? "text-brand-text" : "text-text"}`}
               >
                 <Icone size={26} strokeWidth={a ? 2.4 : 1.8} />
                 {rotulo}

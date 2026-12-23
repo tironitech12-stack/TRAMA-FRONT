@@ -21,7 +21,7 @@ async function Conteudo({ params, searchParams }: Pick<PageProps<"/pagamento/[sl
   const preco = plano === "temporada" ? n.precoTemporadaCentavos : n.precoEpisodioCentavos;
   return (
     <main>
-      <Cabecalho titulo="Pagamento" voltar={`/novela/${slug}`} direita={<Lock className="mr-4 text-brand" size={26} aria-label="Ambiente seguro" />} />
+      <Cabecalho titulo="Pagamento" voltar={`/novela/${slug}`} direita={<Lock className="mr-4 text-brand-text" size={26} aria-label="Ambiente seguro" />} />
       <Pagamento slug={n.slug} titulo={n.titulo} capa={n.capa} plano={plano} ep={ep} total={n.episodios} precoCentavos={preco} precoTexto={formataReais(preco)} />
     </main>
   );

@@ -23,7 +23,7 @@ export default function Entrar() {
             <input id="senha" name="senha" type="password" autoComplete="current-password" required className="min-h-14 w-full rounded-xl border border-border bg-surface-2 pl-12 pr-4 text-[17px]" />
           </div>
         </Campo>
-        <Link href="/recuperar" className="-mt-2 text-right text-[15px] font-semibold text-brand">Esqueceu a senha?</Link>
+        <Link href="/recuperar" className="-mt-2 text-right text-[15px] font-semibold text-brand-text">Esqueceu a senha?</Link>
         <Botao type="submit">Entrar</Botao>
         <p className="text-center text-muted">
           Ainda não tem conta? <Link href="/cadastrar" className="font-semibold text-text underline">Cadastre-se</Link>

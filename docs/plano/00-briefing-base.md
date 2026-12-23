@@ -1,80 +1,80 @@
-# 00 — Briefing base do frontend TRAMA
+# TRAMA — Briefing-base do Frontend
 
-Todos os planos em `docs/plano/` e `docs/estudo/` seguem este briefing. Em caso de conflito, este arquivo vale.
+> Documento compartilhado por todos os agentes de planejamento. Todos os planos devem seguir as decisões daqui.
 
-## O produto
+## Produto
+**TRAMA** — rede social de novelas (microdramas seriados, episódios curtos de 2–4 min) criadas com IA.
+Slogan: "Toda história tem um próximo episódio."
+Dois lados:
+- **Espectador**: descobre, assiste, segue, comenta, conversa com criadores, compra episódios/temporadas.
+- **Criador (TRAMA Studio)**: cria canal, cadastra novelas (flag "Produzida com IA"), publica/agenda episódios, vê analytics, monetiza e saca ganhos.
 
-A TRAMA é uma rede social de **novelas criadas por IA**. São microdramas em vídeo vertical (9:16), com episódios curtos de 1 a 3 minutos. Há três papéis:
+Idioma principal: pt-BR. Moeda BRL. Pagamento: Pix e cartão de crédito.
 
-- **Espectador:** descobre, assiste, segue, comenta, salva e compra episódios.
-- **Criador:** usa o Studio para criar e publicar novelas feitas com IA (roteiro, personagens, episódios) e acompanha audiência e ganhos.
-- **Moderação/admin:** fora do escopo deste plano. Fica só o que o frontend precisa expor, como denúncias e avisos.
+## Decisões técnicas (fixas)
+- **Next.js (App Router) + TypeScript + Tailwind CSS**, mobile-first, instalável como **PWA**. Layout responsivo até desktop (no desktop: bottom nav vira sidebar).
+- Componentes base: **Radix UI / shadcn/ui** estilizados com os tokens TRAMA. Ícones: **lucide-react** (outline, traço 2px).
+- Dados: **TanStack Query** (cache/servidor) + **Zustand** (estado de UI: player, sessão, paywall). Formulários: **React Hook Form + Zod**.
+- Backend ainda não existe: toda chamada passa por uma camada `src/lib/api` com **contratos TypeScript + schemas Zod**, e **MSW** (Mock Service Worker) servindo mocks até o backend conectar. Trocar mock por API real = trocar a base URL.
+- Tempo real (chat, notificações): interface abstrata `realtime` (WebSocket) com mock.
+- Player de vídeo: HLS (hls.js) vertical 9:16, estilo feed de microdrama.
+- Testes: Vitest + Testing Library; Playwright para fluxos críticos (onboarding, paywall→pagamento, publicar episódio).
 
-Idioma: português do Brasil. Moeda: real (R$). Público: Brasil.
+## Identidade visual observada nos modelos
+- Tema **escuro** único. Fundo ~`#0B0D17`/`#0E1020` (azul-marinho quase preto); superfícies/cards ~`#161A2B` com borda 1px ~`#2A2F45`, cantos 12–16px.
+- **Primária roxo** ~`#7C3AED`/`#8B5CF6` (botões cheios, aba ativa, chips ativos, radios, toggles, badges). Gradiente roxo no splash.
+- Acentos: **rosa/vermelho** ~`#F43F5E` (gênero "Humor", badge "RECOMENDADO", ponto de notificação, "Sair da conta", aviso de direitos); **verde** ~`#22C55E` (Publicada, Pago, Pagamento aprovado).
+- Tipografia: sans geométrica bold para títulos (estilo Montserrat/Plus Jakarta), texto em sans neutra. Logo "TRAMA" com triângulo de play roxo dentro do "A".
+- Botões: primário cheio roxo (altura ~52px, raio 12); secundário com contorno; links de texto.
+- Inputs: fundo de superfície, borda, rótulo acima, ícone à esquerda, contador de caracteres (ex.: 229/500).
+- Arte: personagens 3D de frutas/animais estilo animação (Zé Limão, Tomate, Família Caju, Zé Pomba, Abacate).
+- Estados vistos: skeleton com "Carregando…", empty state ilustrado (Minha lista), sucesso (Pagamento aprovado), modal de paywall.
 
-## Regra de trabalho (palavras do usuário)
+## Navegação
+- **App Espectador** — bottom nav: Início · Descobrir · Seguindo · Perfil. Header: logo TRAMA + busca + sino (ponto vermelho = não lidas).
+  - Inconsistência nos modelos: ícone de "Seguindo" aparece como coração, camadas e TV. **Decisão: usar coração.** Ícone de Descobrir: bússola.
+- **TRAMA Studio** — header "TRAMA | Studio" + sino + avatar; bottom nav: Studio · Novelas · Publicar · Analytics · Ganhos.
 
-1. Planejar **todas as telas** por completo **antes** de escrever código.
-2. O código do app só começa **depois** de conectar o backend. Até lá, o plano define contratos e mocks.
-3. Cada parte é planejada por um modelo especialista.
+## Inventário dos modelos (docs/referencias)
+| # | Arquivo | Tela |
+|---|---|---|
+| 01 | 01-splash.jpeg | Splash com barra de progresso |
+| 02 | 02-onboarding.jpeg | Onboarding carrossel (3 slides, Pular, Começar, Já tenho conta) |
+| 03 | 03-esqueceu-senha.jpeg | Esqueceu a senha |
+| 04 | 04-home-loading.jpeg | Início em loading (chips, hero carrossel, Continuar assistindo, Em alta na TRAMA) |
+| 05 | 05-descobrir.jpeg | Descobrir (busca, chips de gênero, Em alta na busca, Explore por categoria) |
+| 06 | 06-notificacoes.jpeg | Notificações (Todas/Novelas/Interações, agrupadas Hoje/Ontem) |
+| 07 | 07-novela-paywall.jpeg | Página da novela (Episódios/Sobre/Relacionados) + modal paywall |
+| 08 | 08-pagamento.jpeg | Pagamento (Pix/Cartão, resumo) |
+| 09 | 09-pagamento-aprovado.jpeg | Pagamento aprovado |
+| 10 | 10-denunciar.jpeg | Denunciar episódio |
+| 11 | 11-chat-criador.jpeg | Chat (DM) com criador, com anexo de teaser |
+| 12 | 12-minha-lista-vazia.jpeg | Minha lista (vazia) |
+| 13 | 13-configuracoes.jpeg | Configurações |
+| 14 | 14-studio-comece-a-criar.jpeg | Studio: onboarding do criador (etapa 1/3 Perfil → Direitos → Recebimentos) |
+| 15 | 15-studio-nova-novela.jpeg | Studio: Nova novela |
+| 16 | 16-studio-gerenciar-novela.jpeg | Studio: gerenciar novela (episódios, status, arrastar p/ reordenar) |
 
-## Limitação conhecida
+## Divisão do planejamento (um agente por parte)
+| Arquivo | Responsável | Escopo |
+|---|---|---|
+| 01-design-system.md | Agente Design System | tokens, tipografia, componentes, estados, motion, acessibilidade |
+| 02-arquitetura.md | Agente Arquitetura | estrutura de pastas, rotas, camada de dados/API/mocks, auth, PWA, testes, perf |
+| 03-espectador.md | Agente Espectador | auth, onboarding, Início, Descobrir/Busca, Novela, Player, Seguindo, Minha lista, Perfil |
+| 04-social-monetizacao.md | Agente Social & Monetização | comentários, chat/inbox, notificações, denúncia, paywall, pagamento, compras, configurações |
+| 05-studio.md | Agente Studio | onboarding criador, dashboard, novelas, nova novela, publicar episódio, analytics, ganhos |
 
-Os modelos de tela originais (dois .zip enviados pelo usuário) **não estão disponíveis** nesta sessão. O plano anterior se perdeu com a sessão. Este plano foi refeito a partir do resumo daquela sessão. Todo ponto que dependa do visual exato dos modelos deve ser marcado com **⚑ CONFERIR COM MODELO**. Não invente cores de marca como fato. Proponha e marque.
-
-Fatos herdados dos modelos (via resumo):
-- Fontes: Montserrat (títulos) e Inter (texto).
-- Modelo 07 diz "temporada completa = 5 episódios", e o modelo 08 diz 24. Solução adotada: o preço e o texto falam em "episódios que faltam", e o número vem do backend.
-- A numeração de episódios nos modelos estava fora de sequência. Não use o modelo como fonte para a numeração.
-
-## Stack decidida
-
-- Next.js 16.5 (App Router), React 19.3, TypeScript estrito. Antes de escrever código, ler a documentação que vem em `node_modules/next/dist/docs/`. Em versões novas, `middleware.ts` passou a se chamar `proxy.ts`; conferir na documentação.
-- Estilo: Tailwind CSS v4 com tokens em CSS variables.
-- Dados: TanStack Query no cliente e Server Components para leitura pública. Mocks com MSW até o backend existir.
-- Validação de formulários: Zod.
-- Testes: Vitest e Testing Library para unidades, Playwright para fluxos.
-- PWA instalável. Mobile-first (375 px), funcionando até 1280 px ou mais.
-- Hospedagem prevista: Vercel.
-
-## Convenções
-
-- Rotas em português: `/novela/[slug]`, `/assistir/[slug]/[ep]`, `/c/[handle]` (canal do criador), `/u/[username]` (perfil do espectador), `/studio/...`, `/conta/...`.
-- Cada tela recebe um ID: `ESP-xx` (espectador), `SOC-xx` (social), `PAG-xx` (pagamento), `CFG-xx` (configurações/conta), `LEG-xx` (legal), `STU-xx` (Studio), `AUT-xx` (autenticação/onboarding).
-- Para cada tela, descrever: rota, objetivo, componentes, estados (carregando, vazio, erro, sem permissão, offline), dados/endpoints, ações, regras de acessibilidade e critério de pronto.
-- Quando faltar uma informação do backend, registrar a dúvida como **❓ BACKEND:**. Quando faltar uma decisão de produto, registrar como **◆ DECISÃO:**, sempre com uma recomendação.
-
-## Monetização (proposta, a decidir pelo usuário)
-
-- Alguns episódios grátis por novela (◆ DECISÃO: quantos; sugestão: 3 a 5).
-- Compra de episódio avulso (sugestão: R$ 2,90) ou dos "episódios que faltam" da temporada (sugestão: R$ 14,90).
-- Assinatura Premium (sugestão: R$ 19,90/mês ou R$ 199,00/ano).
-- Pagamento por Pix e cartão. Pix Automático na recorrência: ❓ BACKEND.
-- Repasse ao criador e taxa da plataforma: ◆ DECISÃO.
-- Reembolso: 7 dias, se nenhum episódio comprado tiver sido assistido (validar com advogado).
-- Proibido: loot box, moeda com preço confuso e contagem regressiva falsa.
-
-## Requisitos legais (Brasil) que afetam telas
-
-- ECA Digital (Lei 15.211/2025, em vigor desde 17/03/2026): verificação de idade, contas de menores ligadas a responsável, padrões protetivos por omissão e proibição de loot box. ◆ DECISÃO: aceitar ou não menores de 16 (recomendação: só 16+ no lançamento, com verificação de idade).
-- LGPD: consentimento, política de privacidade, exportar e excluir dados, cookies.
-- Classificação indicativa (ClassInd): selo em cada novela e episódio. Bloqueio por idade.
-- Rotulagem de conteúdo gerado por IA, visível em toda novela.
-- CDC: preço total claro, direito de arrependimento, cancelamento da assinatura tão fácil quanto a contratação.
-- Marco Civil: canal de denúncia e remoção.
-- Acessibilidade: WCAG 2.2 AA e legendas em todos os episódios.
-- Nada disso é parecer jurídico. Marcar incertezas com ⚠.
-
-## Arquivos e responsáveis
-
-| Arquivo | Conteúdo |
-|---|---|
-| `docs/plano/01-design-system.md` | Tokens, tipografia, cores, componentes, contraste |
-| `docs/plano/02-arquitetura.md` | Rotas, pastas, camada de API, mocks, auth, PWA, testes, perguntas ao backend |
-| `docs/plano/03-espectador.md` | Telas do espectador (ESP, AUT) |
-| `docs/plano/04-social-monetizacao.md` | Telas sociais, de pagamento, de conta e legais (SOC, PAG, CFG, LEG) |
-| `docs/plano/05-studio.md` | Telas do criador (STU) |
-| `docs/estudo/01-mercado-microdrama.md` | Pesquisa de mercado |
-| `docs/estudo/02-requisitos-legais-br.md` | Pesquisa legal |
-| `docs/plano/06-revisao-cruzada.md` | Revisão: divergências e correções |
-| `docs/PLANO-FRONTEND.md` | Resumo final para o usuário |
+## Formato obrigatório de cada tela (nos planos 03, 04, 05)
+```
+### <ID> — <Nome da tela>
+- Rota: /caminho/[param]
+- Modelo de referência: <arquivo> | "derivada" (não existe modelo; desenhada a partir do padrão)
+- Objetivo:
+- Layout (de cima p/ baixo):
+- Componentes usados: (nomes do design system)
+- Estados: loading / vazio / erro / sucesso / offline (o que aparece em cada)
+- Interações e navegação:
+- Dados (endpoints + tipos): GET /..., POST /...
+- Critérios de aceite:
+```
+IDs: ESP-xx (espectador), SOC-xx (social & monetização), STU-xx (studio).
